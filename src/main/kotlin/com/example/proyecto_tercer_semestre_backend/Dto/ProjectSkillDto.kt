@@ -1,27 +1,30 @@
 package com.example.proyecto_tercer_semestre_backend.Dto
 
 import java.util.Date
+
 data class ProjectDTO(
-    val id: Long?,
+    val id: Int?,
     val title: String?,
     val estimate: Int?,
     val description: String?,
     val estimatedTime: Date?,
     val workLevel: String?,
     val typeWork: String?,
-    val skills:List<SkillDTO>,
+    val skills: List<SkillDTO>,
 )
+
 data class SkillDTO(
-    val id: Long?,
+    val id: Int?,
     val idProject: Int?,
     val description: String?,
-    val  users: List<UsersDTO>
+    val users: List<UsersDTO>
 )
+
 data class UsersDTO(
-    val id:Long?,
-    val fullname:String?,
-    val email:String?,
+    val id: Int?,
+    val fullname: String?,
+    val email: String?,
     val contact: String?,
-    val states: String?,
+    val status: String?,
     val idSkill: Int?,
 )

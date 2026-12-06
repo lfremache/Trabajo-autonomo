@@ -10,26 +10,32 @@ import org.springframework.web.bind.annotation.*
 @RestController
 @RequestMapping("/users")
 @CrossOrigin(methods = [RequestMethod.GET, RequestMethod.POST, RequestMethod.PATCH, RequestMethod.PUT, RequestMethod.DELETE])
-class UsersController {
+open class UsersController {
     @Autowired
-    lateinit var usersService: UsersService
+    open lateinit var usersService: UsersService
+
     @GetMapping
-    fun list():List<Users>{
+    open fun list(): List<Users> {
         return usersService.list()
     }
 
     @PostMapping
-    fun save(@RequestBody users: Users): Users?{
+    open fun save(@RequestBody users: Users): Users? {
         return usersService.save(users)
     }
 
     @PutMapping
-    fun  update (@RequestBody users: Users): ResponseEntity<Users> {
+    open fun update(@RequestBody users: Users): ResponseEntity<Users> {
         return ResponseEntity(usersService.update(users), HttpStatus.OK)
     }
 
     @PatchMapping
-    fun updateData (@RequestBody users: Users): ResponseEntity<Users> {
-        return ResponseEntity(usersService.updateData(users),HttpStatus.OK)
+    open fun updateData(@RequestBody users: Users): ResponseEntity<Users> {
+        return ResponseEntity(usersService.updateData(users), HttpStatus.OK)
+    }
+
+    @DeleteMapping("/{id}")
+    open fun remove(@PathVariable id: Int): Users {
+        return usersService.remove(id)
     }
 }

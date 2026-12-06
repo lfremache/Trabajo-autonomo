@@ -2,24 +2,24 @@ server:
   port: 8081
   error:
     include-message: always
-#Configuracion de spring
+
 spring:
-  #Configuracion de migracion
   flyway:
     enabled: true
     baselineVersion: 1
-    locations:
-      classpath: db/migration
+    locations: classpath:db/migration
     sqlMigrationSuffixes: .sql
     baselineOnMigrate: true
     sqlMigrationPrefix: V
     schemas: public
 
   datasource:
-    url: jdbc:postgresql://lallah.db.elephantsql.com:5432/pdmbdgst?socketTimeout=3
-    username: pdmbdgst
-    password: QlxIsSgMS57-IYHxJ6O8Pzg0YCpWnQYp
+    url: jdbc:postgresql://localhost:5432/proyecto_backend
+    username: postgres
+    password: postgres
     driverClassName: org.postgresql.Driver
 
-
-
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true

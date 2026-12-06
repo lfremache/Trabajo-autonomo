@@ -6,42 +6,51 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
 import org.springframework.web.server.ResponseStatusException
-import java.lang.Exception
 
 @Service
-class SkillsService {
+open class SkillsService {
     @Autowired
-    lateinit var skillsRepository: SkillsRepository
-    fun list(): List<Skills>{
+    open lateinit var skillsRepository: SkillsRepository
+
+    fun list(): List<Skills> {
         return skillsRepository.findAll()
     }
 
-    fun save (skills: Skills):Skills{
+    fun save(skills: Skills): Skills {
         return skillsRepository.save(skills)
     }
-    fun update(skills: Skills):Skills {
+
+    fun update(skills: Skills): Skills {
         try {
-            skillsRepository.findById(skills.id)
-                ?:throw  Exception("id no existe")
+            skillsRepository.findById(skills.id!!).orElse(null)
+                ?: throw Exception("id no existe")
             return skillsRepository.save(skills)
-        }
-        catch (ex: Exception){
-            throw ResponseStatusException(HttpStatus.NOT_FOUND,ex.message)
+        } catch (ex: Exception) {
+            throw ResponseStatusException(HttpStatus.NOT_FOUND, ex.message)
         }
     }
-    fun updateData (skills: Skills): Skills
-    {
+
+    fun updateData(skills: Skills): Skills {
         try {
-            val response= skillsRepository.findById(skills.id)
-                ?:throw Exception("ID no existe")
+            val response = skillsRepository.findById(skills.id!!).orElse(null)
+                ?: throw Exception("ID no existe")
             response.apply {
                 description = skills.description
             }
             return skillsRepository.save(response)
-        }
-        catch (ex: Exception){
-            throw ResponseStatusException(HttpStatus.NOT_FOUND,ex.message)
+        } catch (ex: Exception) {
+            throw ResponseStatusException(HttpStatus.NOT_FOUND, ex.message)
         }
     }
 
+    fun remove(id: Int): Skills {
+        try {
+            val entity = skillsRepository.findById(id).orElse(null)
+                ?: throw Exception("ID no existe")
+            skillsRepository.deleteById(id)
+            return entity
+        } catch (ex: Exception) {
+            throw ResponseStatusException(HttpStatus.NOT_FOUND, ex.message)
+        }
+    }
 }

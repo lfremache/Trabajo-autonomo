@@ -14,14 +14,14 @@ class Project {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     @Column(updatable = false)
-    var id:Long?= null
-    var title: String?= null
+    var id: Int? = null
+    var title: String? = null
     var estimate: Int? = null
-    var description: String?= null
-    @Column (name = "estimated_time")
-    var estimatedTime: Date?=null
-    @Column (name = "work_level")
-    var workLevel: String?=null
-    @Column (name = "type_work")
-    var typeWork: String?=null
+    var description: String? = null
+    @Column(name = "estimated_time")
+    var estimatedTime: Date? = null
+    @Column(name = "work_level")
+    var workLevel: String? = null
+    @Column(name = "type_work")
+    var typeWork: String? = null
 }

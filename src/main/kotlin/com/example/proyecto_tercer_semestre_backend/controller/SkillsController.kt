@@ -13,23 +13,29 @@ import org.springframework.web.bind.annotation.*
 class SkillsController {
     @Autowired
     lateinit var skillsService: SkillsService
+
     @GetMapping
-    fun list(): List<Skills>{
+    fun list(): List<Skills> {
         return skillsService.list()
     }
 
     @PostMapping
-    fun save(@RequestBody skills: Skills): Skills?{
+    fun save(@RequestBody skills: Skills): Skills? {
         return skillsService.save(skills)
     }
 
     @PutMapping
-    fun  update (@RequestBody skills: Skills): ResponseEntity<Skills> {
+    fun update(@RequestBody skills: Skills): ResponseEntity<Skills> {
         return ResponseEntity(skillsService.update(skills), HttpStatus.OK)
     }
 
     @PatchMapping
-    fun updateData (@RequestBody skills: Skills): ResponseEntity<Skills> {
+    fun updateData(@RequestBody skills: Skills): ResponseEntity<Skills> {
         return ResponseEntity(skillsService.updateData(skills), HttpStatus.OK)
+    }
+
+    @DeleteMapping("/{id}")
+    fun remove(@PathVariable id: Int): Skills {
+        return skillsService.remove(id)
     }
 }

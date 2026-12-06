@@ -9,24 +9,22 @@ import com.example.proyecto_tercer_semestre_backend.repository.UsersRepository
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Service
 
-
 @Service
-class ProjectSkillsService {
+open class ProjectSkillsService {
     @Autowired
-    lateinit var projectRepository: ProjectRepository
+    open lateinit var projectRepository: ProjectRepository
 
     @Autowired
-    lateinit var skillsRepository: SkillsRepository
+    open lateinit var skillsRepository: SkillsRepository
 
     @Autowired
-    lateinit var usersRepository: UsersRepository
-
+    open lateinit var usersRepository: UsersRepository
 
     fun getAllProjectsWithSkill(): List<ProjectDTO> {
         val projects = projectRepository.findAll()
         return projects.map { project ->
-           val skills = skillsRepository.findByIdProject(project.id)
-           ProjectDTO(
+            val skills = skillsRepository.findByIdProject(project.id)
+            ProjectDTO(
                 id = project.id,
                 title = project.title,
                 estimate = project.estimate,
@@ -37,26 +35,22 @@ class ProjectSkillsService {
                 skills = skills.map { skill ->
                     val users = usersRepository.findByIdSkill(skill.id)
                     SkillDTO(
-                        id= skill.id,
+                        id = skill.id,
                         idProject = skill.idProject,
                         description = skill.description,
-                        users = users.map{ user ->
+                        users = users.map { user ->
                             UsersDTO(
-                                id= user.id,
+                                id = user.id,
                                 fullname = user.fullname,
                                 email = user.email,
                                 contact = user.contact,
-                                states = user.states,
+                                status = user.status,
                                 idSkill = user.idSkill,
                             )
-
                         }
                     )
-
-                } ,
-
+                },
             )
         }
     }
 }
-
